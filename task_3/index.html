@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tic Tac Toe</h1>
+        <div class="top-actions" style="display:flex;justify-content:center;gap:10px;margin-bottom:16px;">
+            <button id="rulesBtn" class="mode-btn">Rules</button>
+            <button id="darkModeBtn" class="mode-btn">🌙</button>
+        </div>
+        
+        <div class="game-mode">
+            <button id="pvpBtn" class="mode-btn active">Player vs Player</button>
+            <button id="pvcBtn" class="mode-btn">Player vs Computer</button>
+        </div>
+
+        <div class="game-info">
+            <div class="player-turn">
+                <span id="turnDisplay">Player X's Turn</span>
+            </div>
+            <div class="score-board">
+                <div class="score" id="scoreXBox">
+                    <span class="score-label">Player X:</span>
+                    <span id="scoreX">0</span>
+                </div>
+                <div class="score" id="scoreOBox">
+                    <span class="score-label">Player O:</span>
+                    <span id="scoreO">0</span>
+                </div>
+                <div class="score">
+                    <span class="score-label">Draws:</span>
+                    <span id="scoreDraw">0</span>
+                </div>
+            </div>
+            <!-- Commentary area: dynamic messages about streaks and gameplay -->
+            <div class="commentary" id="commentary">Good luck — may the best player win!</div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="controls">
+            <button id="hintBtn" class="control-btn hint-btn">Hint</button>
+            <button id="resetBtn" class="control-btn">Reset Game</button>
+            <button id="resetScoreBtn" class="control-btn">Reset Score</button>
+        </div>
+
+        <div id="winnerModal" class="modal">
+            <div class="modal-content">
+                <h2 id="winnerText"></h2>
+                <button id="playAgainBtn" class="control-btn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Rules modal for new players -->
+        <div id="rulesModal" class="modal">
+            <div class="modal-content rules-modal">
+                <h2>How to Play</h2>
+                <div class="rules-list">
+                    <p><strong>Objective:</strong> Be the first to get three of your marks (X or O) in a row — horizontally, vertically, or diagonally.</p>
+                    <p><strong>Turns:</strong> Players take turns placing their mark on an empty cell. Player X goes first.</p>
+                    <p><strong>Win:</strong> Three in a row wins the round. The game will highlight the winning cells.</p>
+                    <p><strong>Draw:</strong> If the board fills without a winner, the round is a draw.</p>
+                    <p><strong>Modes:</strong> Switch between <em>Player vs Player</em> and <em>Player vs Computer</em> using the mode buttons.</p>
+                    <p><strong>Hint:</strong> Use the <em>Hint</em> button to get a suggested cell if you're unsure.</p>
+                    <p><strong>Score & Streaks:</strong> Scores are tracked at the top. If a player wins many rounds in a row, their score box gets highlighted.</p>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:18px;justify-content:center;">
+                    <button id="closeRulesBtn" class="control-btn">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
